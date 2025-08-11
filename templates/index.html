@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Transaction Anomaly Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="background-layer"></div>
+
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <header>
+                <h2>🚨 Smart Transaction Anomaly Detector</h2>
+                <p>Detecting anomalies in financial transactions</p>
+            </header>
+
+            <!-- Transaction Form -->
+            <div class="form-box">
+                <!-- Input + Check button -->
+                <form method="post" class="transaction-form">
+                    <label for="time">Transaction Time (seconds)</label>
+                    <input type="text" name="time" id="time" required>
+
+                    <label for="amount">Transaction Amount</label>
+                    <input type="text" name="amount" id="amount" required>
+            
+                    <button type="submit">✅ Check Transaction</button>
+                </form>
+            
+                <!-- Simulate button -->
+                <form method="post" class="inline-form">
+                    <input type="hidden" name="simulate" value="true">
+                    <button type="submit">🔁 Simulate 5 Random Transactions</button>
+                </form>
+            
+                <!-- Clear History button -->
+                <form method="post" action="clear_history" class="inline-form">
+                    <button type="submit">🗑️ Clear History</button>
+                </form>
+            </div>         
+        </div>
+
+        <!-- Right Panel: Transaction History -->
+        <div class="right-panel">
+            <div class="table-wrapper">
+                <h3>📋 Transaction History</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Amount</th>
+                            <th>Result</th>
+                            <th>Risk</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in log %}
+                        <tr>
+                            <td>{{ entry.time }}</td>
+                            <td>{{ entry.amount }}</td>
+                            <td>{{ entry.result }}</td>
+                            <td>{{ entry.risk }}</td>
+                            <td>{{ entry.timestamp }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
